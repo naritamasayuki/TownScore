@@ -45,10 +45,7 @@ struct OnboardingView: View {
             Spacer()
 
             Button {
-                Task {
-                    await AdMobService.shared.requestTrackingAuthorizationIfNeeded()
-                    onComplete()
-                }
+                onComplete()
             } label: {
                 Text("onboarding.start_button")
                     .font(.headline)

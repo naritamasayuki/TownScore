@@ -11,8 +11,10 @@ struct TownScoreApp: App {
             Group {
                 if hasCompletedOnboarding {
                     RootTabView()
-                        .onAppear {
-                            AdMobService.shared.startIfNeeded()
+                        .task {
+                            // 画面遷移が完了しアプリがアクティブな状態で ATT ダイアログを安全に表示
+                            try? await Task.sleep(for: .milliseconds(600))
+                            await AdMobService.shared.requestTrackingAuthorizationIfNeeded()
                         }
                 } else {
                     OnboardingView {
