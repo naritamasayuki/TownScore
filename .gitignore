@@ -1,0 +1,20 @@
+# Xcode / macOS / Swift
+.DS_Store
+*.xcuserstate
+*.xcscmblueprint
+xcuserdata/
+DerivedData/
+build/
+.build/
+*.ipa
+*.xcarchive
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# Secrets / Local Config
+*.xcconfig.local
+GoogleService-Info.plist
