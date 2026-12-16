@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import StoreKit
 
 /// 採点結果を表示するモーダル画面
 struct ScoreResultModalView: View {
@@ -8,9 +9,12 @@ struct ScoreResultModalView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.requestReview) private var requestReview
 
+    @AppStorage("townscore_result_view_count") private var resultViewCount = 0
     @State private var isSaved = false
     @State private var renderedShareImage: Image?
+    @State private var hasRequestedReviewThisAppear = false
 
     var body: some View {
         NavigationStack {
@@ -43,6 +47,7 @@ struct ScoreResultModalView: View {
             .onAppear {
                 prepareShareImage()
                 checkIfAlreadySaved()
+                requestReviewIfAppropriate()
             }
         }
     }
@@ -218,6 +223,18 @@ struct ScoreResultModalView: View {
             isSaved = true
         } catch {
             AppLogger.storage.error("採点履歴の保存に失敗しました: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func requestReviewIfAppropriate() {
+        guard !hasRequestedReviewThisAppear else { return }
+        hasRequestedReviewThisAppear = true
+        resultViewCount += 1
+        // 初回は操作に慣れていないため、2回目・6回目の採点結果表示時にレビューを促す
+        guard resultViewCount == 2 || resultViewCount == 6 else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.2))
+            requestReview()
         }
     }
 }
