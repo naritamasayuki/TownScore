@@ -4467,6 +4467,470 @@
           }
         }
       }
+    },
+    "score.unit_points": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pts"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分"
+          }
+        }
+      }
+    },
+    "share.card.appstore_cta": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store で「あなたの街を採点します」を無料DL"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free on App Store: TownScore"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App Store 免费下载「城市评分」"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App Store 免費下載「城市評分」"
+          }
+        }
+      }
+    },
+    "share.message.single_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の街スコアは %d点でした！\n引っ越し・内見前の街診断「あなたの街を採点します」\n#あなたの街を採点します #街採点 #引っ越し #ハザードマップ\n%@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ scored %d/100 on TownScore!\nCheck safety, transit & hazard data before moving.\n#TownScore #MovingGuide\n%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的街区评分为 %d 分！\n搬家看房前一键评估安全与生活便利度\n#城市评分 #搬家指南\n%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的街區評分為 %d 分！\n搬家看屋前一鍵評估安全與生活便利度\n#城市評分 #搬家指南\n%@"
+          }
+        }
+      }
+    },
+    "share.message.comparison_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "【2つの街の対決】%@ (%d点) vs %@ (%d点)\n引っ越し候補をデータで比較！「あなたの街を採点します」\n#あなたの街を採点します #2つの街の対決 #引っ越し #住みやすさ\n%@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Town Battle] %@ (%d pts) vs %@ (%d pts)\nCompare neighborhoods with TownScore!\n#TownScore #NeighborhoodComparison\n%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "【双城对决】%@ (%d分) vs %@ (%d分)\n用数据对比搬家候选街区！\n#城市评分 #双城对比\n%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "【雙城對決】%@ (%d分) vs %@ (%d分)\n用數據對比搬家候選街區！\n#城市評分 #雙城對比\n%@"
+          }
+        }
+      }
+    },
+    "share.comparison.card_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2つの街の対決"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head-to-Head Town Battle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双城对比结果"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雙城對比結果"
+          }
+        }
+      }
+    },
+    "share.comparison.badge": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "住みやすさ比較"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparison"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对比"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "對比"
+          }
+        }
+      }
+    },
+    "share.comparison.preview_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vs %@ の比較結果"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vs %@ Comparison"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vs %@ 对比结果"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vs %@ 對比結果"
+          }
+        }
+      }
+    },
+    "comparison.share_image": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対決結果を画像でシェア"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Comparison Card"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享对比卡片"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享對比卡片"
+          }
+        }
+      }
+    },
+    "affiliate.keyword.moving_essentials": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引っ越し 準備 便利グッズ 新生活"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moving boxes essentials packing supplies"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搬家收纳箱 打包必备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搬家收納箱 打包必備"
+          }
+        }
+      }
+    },
+    "affiliate.keyword.home_security": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "玄関 防犯グッズ 一人暮らし セキュリティ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "home security door lock alarm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "家用防盗报警器 门窗安全锁"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "家用防盜警報器 門窗安全鎖"
+          }
+        }
+      }
+    },
+    "affiliate.moving.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引っ越し・内見・新生活の準備に"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving & New Home Essentials"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搬家与新居准备推荐"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搬家與新居準備推薦"
+          }
+        }
+      }
+    },
+    "affiliate.moving.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引っ越し候補の比較とあわせて、梱包・収納グッズや防犯アイテムを事前にチェックしておくと安心です。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparing neighborhoods? Prepare packing supplies and new-home essentials ahead of your move."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对比候选街区的同时，提前准备好打包用品与新居必备物品会更安心。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "對比候選街區的同時，提前準備好打包用品與新居必備物品會更安心。"
+          }
+        }
+      }
+    },
+    "affiliate.moving.cta": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amazonで引っ越し・新生活グッズを見る"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse Moving Supplies on Amazon"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Amazon 查看搬家用品"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Amazon 查看搬家用品"
+          }
+        }
+      }
+    },
+    "affiliate.security.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新居の防犯・セキュリティ対策"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Security Essentials"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新居防盗与安全防护"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新居防盜與安全防護"
+          }
+        }
+      }
+    },
+    "affiliate.security.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "補助錠や防犯ブザー、スマートロックなどの防犯アイテムで新生活の安心感を高めましょう。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boost peace of mind in your new neighborhood with door locks and security accessories."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配备辅助门锁、防盗报警器等安防用品，让新生活更加安心。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配備輔助門鎖、防盜警報器等安防用品，讓新生活更加安心。"
+          }
+        }
+      }
+    },
+    "affiliate.security.cta": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amazonで防犯・セキュリティ用品を見る"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse Home Security Gear on Amazon"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Amazon 查看防盗安防用品"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Amazon 查看防盜安防用品"
+          }
+        }
+      }
     }
   }
 }

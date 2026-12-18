@@ -27,7 +27,8 @@ struct ScoreResultModalView: View {
                     AffiliateTipCardView(
                         hasHazardRisk: result.hazardSummary.hasFloodRisk
                             || result.hazardSummary.hasLandslideRisk
-                            || result.hazardSummary.hasTsunamiRisk
+                            || result.hazardSummary.hasTsunamiRisk,
+                        secondaryTopics: [.movingEssentials, .homeSecurity]
                     )
                     actionButtons
                     disclaimerFooter
@@ -147,6 +148,7 @@ struct ScoreResultModalView: View {
             if let renderedShareImage {
                 ShareLink(
                     item: renderedShareImage,
+                    message: Text(AppStoreLinkHelper.scoreShareMessage(areaName: result.displayAreaName, totalScore: result.totalScore)),
                     preview: SharePreview(
                         String(format: String(localized: "share.preview_title"), result.displayAreaName, result.totalScore),
                         image: renderedShareImage

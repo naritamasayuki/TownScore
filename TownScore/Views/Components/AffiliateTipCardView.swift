@@ -1,44 +1,85 @@
 import SwiftUI
 
-/// 防災・暮らしのワンポイントアドバイスカード（PR表記付き Amazon アソシエイト導線）
+/// 防災・引っ越し・防犯のワンポイントアドバイスカード（PR表記付き Amazon アソシエイト導線）
 struct AffiliateTipCardView: View {
-    let hasHazardRisk: Bool
+    let primaryTopic: AffiliateRecommendationTopic
+    let secondaryTopics: [AffiliateRecommendationTopic]
 
-    private var searchKeyword: String {
-        hasHazardRisk
-            ? String(localized: "affiliate.keyword.emergency_kit")
-            : String(localized: "affiliate.keyword.disaster_bag")
+    init(
+        hasHazardRisk: Bool,
+        secondaryTopics: [AffiliateRecommendationTopic] = [.movingEssentials]
+    ) {
+        self.primaryTopic = hasHazardRisk ? .disasterCaution : .disasterStandard
+        self.secondaryTopics = secondaryTopics
+    }
+
+    init(
+        primaryTopic: AffiliateRecommendationTopic,
+        secondaryTopics: [AffiliateRecommendationTopic] = []
+    ) {
+        self.primaryTopic = primaryTopic
+        self.secondaryTopics = secondaryTopics
     }
 
     var body: some View {
-        if let url = AmazonAffiliateHelper.searchURL(keyword: searchKeyword) {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "backpack.fill")
-                    .font(.title2)
-                    .foregroundStyle(.orange)
-                    .padding(10)
-                    .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+        if let primaryURL = AmazonAffiliateHelper.searchURL(for: primaryTopic) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: primaryTopic.symbolName)
+                        .font(.title2)
+                        .foregroundStyle(.orange)
+                        .padding(10)
+                        .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
 
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 6) {
-                        Text("PR")
-                            .font(.caption2.bold())
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.secondary.opacity(0.2), in: Capsule())
-                        Text("affiliate.tip.title")
-                            .font(.subheadline.bold())
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 6) {
+                            Text("PR")
+                                .font(.caption2.bold())
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color.secondary.opacity(0.2), in: Capsule())
+                            Text(LocalizedStringKey(primaryTopic.localizedTitleKey))
+                                .font(.subheadline.bold())
+                        }
+
+                        Text(LocalizedStringKey(primaryTopic.localizedBodyKey))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+
+                        Link(destination: primaryURL) {
+                            Label(LocalizedStringKey(primaryTopic.localizedCTAKey), systemImage: "arrow.up.right.square")
+                                .font(.caption.bold())
+                        }
+                        .padding(.top, 2)
                     }
+                }
 
-                    Text(hasHazardRisk ? "affiliate.tip.caution_body" : "affiliate.tip.normal_body")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                if !secondaryTopics.isEmpty {
+                    Divider()
 
-                    Link(destination: url) {
-                        Label("affiliate.tip.cta", systemImage: "arrow.up.right.square")
-                            .font(.caption.bold())
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(secondaryTopics) { topic in
+                            if let url = AmazonAffiliateHelper.searchURL(for: topic) {
+                                Link(destination: url) {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: topic.symbolName)
+                                            .font(.caption)
+                                            .foregroundStyle(.tint)
+                                            .frame(width: 18)
+                                        Text(LocalizedStringKey(topic.localizedCTAKey))
+                                            .font(.caption.bold())
+                                        Spacer()
+                                        Text("PR")
+                                            .font(.caption2)
+                                            .foregroundStyle(.secondary)
+                                        Image(systemName: "arrow.up.right.square")
+                                            .font(.caption2)
+                                    }
+                                    .padding(.vertical, 4)
+                                }
+                            }
+                        }
                     }
-                    .padding(.top, 2)
                 }
             }
             .padding(14)

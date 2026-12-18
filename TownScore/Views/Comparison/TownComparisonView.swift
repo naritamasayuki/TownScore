@@ -76,6 +76,7 @@ struct TownComparisonView: View {
     @State private var isComparisonUnlocked = false
     @State private var showRewardAlert = false
     @State private var errorMessage: String?
+    @State private var renderedComparisonImage: Image?
 
     private var selectedFirst: TownScoreRecord? {
         records.first(where: { $0.id == firstRecordID }) ?? records.first
@@ -118,6 +119,11 @@ struct TownComparisonView: View {
                                     winnerBanner(summary: summary)
                                     radarComparisonCard(summary: summary)
                                     breakdownComparisonCard(summary: summary)
+                                    comparisonShareButton(summary: summary)
+                                    AffiliateTipCardView(
+                                        primaryTopic: .movingEssentials,
+                                        secondaryTopics: [.homeSecurity, .disasterStandard]
+                                    )
                                 } else {
                                     lockedComparisonCard
                                 }
@@ -140,6 +146,18 @@ struct TownComparisonView: View {
             .onAppear {
                 if firstRecordID == nil { firstRecordID = records.first?.id }
                 if secondRecordID == nil, records.count >= 2 { secondRecordID = records[1].id }
+                refreshComparisonShareImage()
+            }
+            .onChange(of: firstRecordID) { _, _ in
+                refreshComparisonShareImage()
+            }
+            .onChange(of: secondRecordID) { _, _ in
+                refreshComparisonShareImage()
+            }
+            .onChange(of: isComparisonUnlocked) { _, unlocked in
+                if unlocked {
+                    refreshComparisonShareImage()
+                }
             }
             .alert("comparison.unlock_title", isPresented: $showRewardAlert) {
                 Button("reward.watch_ad") {
@@ -337,6 +355,51 @@ struct TownComparisonView: View {
             Text("comparison.badge.tie")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder
+    private func comparisonShareButton(summary: TownComparisonSummary) -> some View {
+        if let renderedComparisonImage {
+            ShareLink(
+                item: renderedComparisonImage,
+                message: Text(
+                    AppStoreLinkHelper.comparisonShareMessage(
+                        firstArea: summary.first.displayAreaName,
+                        firstScore: summary.first.totalScore,
+                        secondArea: summary.second.displayAreaName,
+                        secondScore: summary.second.totalScore
+                    )
+                ),
+                preview: SharePreview(
+                    String(
+                        format: String(localized: "share.comparison.preview_title"),
+                        summary.first.displayAreaName,
+                        summary.second.displayAreaName
+                    ),
+                    image: renderedComparisonImage
+                )
+            ) {
+                Label("comparison.share_image", systemImage: "square.and.arrow.up")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+            }
+            .buttonStyle(.borderedProminent)
+        }
+    }
+
+    @MainActor
+    private func refreshComparisonShareImage() {
+        guard let summary = comparisonSummary else {
+            renderedComparisonImage = nil
+            return
+        }
+        let card = ShareComparisonCardView(summary: summary)
+        let renderer = ImageRenderer(content: card)
+        renderer.scale = 3.0
+        if let uiImage = renderer.uiImage {
+            renderedComparisonImage = Image(uiImage: uiImage)
         }
     }
 }

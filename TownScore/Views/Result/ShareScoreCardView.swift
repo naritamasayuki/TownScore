@@ -46,6 +46,20 @@ struct ShareScoreCardView: View {
                 .padding(12)
                 .background(.white, in: RoundedRectangle(cornerRadius: 16))
 
+            // App Store ダウンロード導線バナー
+            VStack(spacing: 3) {
+                Label("share.card.appstore_cta", systemImage: "arrow.down.app.fill")
+                    .font(.caption.bold())
+                    .foregroundStyle(.white)
+                Text(AppStoreLinkHelper.storeShortDisplayURL)
+                    .font(.caption2.monospaced())
+                    .foregroundStyle(.white.opacity(0.88))
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
+
             Text("share.card.footer")
                 .font(.caption2)
                 .foregroundStyle(.white.opacity(0.8))
