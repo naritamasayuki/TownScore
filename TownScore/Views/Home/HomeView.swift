@@ -19,6 +19,7 @@ struct HomeView: View {
     @State private var showRewardPrompt = false
     @State private var pendingAction: (() async -> Void)?
     @State private var showSettingsSheet = false
+    @State private var showProUpgradeSheet = false
 
     @State private var locationService = LocationService()
     private let scoringEngine = TownScoringEngine()
@@ -60,6 +61,9 @@ struct HomeView: View {
             .sheet(isPresented: $showSettingsSheet) {
                 SettingsSheetView()
             }
+            .sheet(isPresented: $showProUpgradeSheet) {
+                ProUpgradeSheetView()
+            }
             .alert("common.error_title", isPresented: Binding(
                 get: { errorMessage != nil },
                 set: { if !$0 { errorMessage = nil } }
@@ -79,6 +83,10 @@ struct HomeView: View {
                         }
                         pendingAction = nil
                     }
+                }
+                Button("pro.alert_upgrade_button") {
+                    pendingAction = nil
+                    showProUpgradeSheet = true
                 }
                 Button("common.cancel", role: .cancel) {
                     pendingAction = nil

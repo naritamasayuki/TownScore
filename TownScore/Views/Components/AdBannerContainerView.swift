@@ -1,17 +1,21 @@
 import SwiftUI
 import GoogleMobileAds
 
-/// AdMob バナー広告を表示する SwiftUI ラッパー
+/// AdMob バナー広告を表示する SwiftUI ラッパー（Pro プラン購入時は非表示）
 struct AdBannerContainerView: View {
+    @State private var storeService = StoreService.shared
+
     var body: some View {
-        VStack(spacing: 4) {
-            BannerRepresentable(adUnitID: AdMobConfiguration.bannerUnitID)
-                .frame(height: 50)
-                .frame(maxWidth: .infinity)
-                .background(Color(.secondarySystemBackground))
+        if !storeService.isProUnlocked {
+            VStack(spacing: 4) {
+                BannerRepresentable(adUnitID: AdMobConfiguration.bannerUnitID)
+                    .frame(height: 50)
+                    .frame(maxWidth: .infinity)
+                    .background(Color(.secondarySystemBackground))
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("accessibility.ad_banner"))
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("accessibility.ad_banner"))
     }
 }
 

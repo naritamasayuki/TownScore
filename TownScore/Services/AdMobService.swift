@@ -49,9 +49,12 @@ final class AdMobService: NSObject {
 
     var isRewardedAdReady: Bool { rewardedAd != nil }
 
-    /// 今日の無料採点枠が残っているか
+    /// 今日の無料採点枠が残っているか（Pro プラン購入済みなら常に無制限）
     func hasFreeScoringQuota(now: Date = Date()) -> Bool {
-        currentDailyCount(now: now) < freeDailyLimit
+        if StoreService.shared.isProUnlocked {
+            return true
+        }
+        return currentDailyCount(now: now) < freeDailyLimit
     }
 
     /// 今日の採点回数を1増やす
@@ -123,8 +126,9 @@ final class AdMobService: NSObject {
         }
     }
 
-    /// 頻度キャップを満たす場合のみインタースティシャル広告を表示
+    /// 頻度キャップを満たす場合のみインタースティシャル広告を表示（Pro プラン購入済みなら非表示）
     func presentInterstitialIfEligible() {
+        guard !StoreService.shared.isProUnlocked else { return }
         guard frequencyPolicy.shouldShowInterstitial() else { return }
         guard let ad = interstitialAd,
               let rootVC = Self.topViewController() else {

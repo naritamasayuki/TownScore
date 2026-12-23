@@ -71,10 +71,12 @@ struct TownComparisonSummary: Sendable {
 struct TownComparisonView: View {
     @Query(sort: \TownScoreRecord.createdAt, order: .reverse) private var records: [TownScoreRecord]
 
+    @State private var storeService = StoreService.shared
     @State private var firstRecordID: UUID?
     @State private var secondRecordID: UUID?
     @State private var isComparisonUnlocked = false
     @State private var showRewardAlert = false
+    @State private var showProUpgradeSheet = false
     @State private var errorMessage: String?
     @State private var renderedComparisonImage: Image?
 
@@ -115,7 +117,7 @@ struct TownComparisonView: View {
                             selectionCard
 
                             if let summary = comparisonSummary {
-                                if isComparisonUnlocked {
+                                if isComparisonUnlocked || storeService.isProUnlocked {
                                     winnerBanner(summary: summary)
                                     radarComparisonCard(summary: summary)
                                     breakdownComparisonCard(summary: summary)
@@ -182,6 +184,9 @@ struct TownComparisonView: View {
             } message: {
                 Text(errorMessage ?? "")
             }
+            .sheet(isPresented: $showProUpgradeSheet) {
+                ProUpgradeSheetView()
+            }
         }
     }
 
@@ -244,6 +249,16 @@ struct TownComparisonView: View {
                     .padding(.vertical, 12)
             }
             .buttonStyle(.borderedProminent)
+
+            Button {
+                showProUpgradeSheet = true
+            } label: {
+                Label("comparison.pro_upgrade_button", systemImage: "crown.fill")
+                    .font(.subheadline.bold())
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+            }
+            .buttonStyle(.bordered)
         }
         .padding(20)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))

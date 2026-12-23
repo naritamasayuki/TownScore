@@ -5,10 +5,43 @@ import AppTrackingTransparency
 struct SettingsSheetView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @State private var storeService = StoreService.shared
+    @State private var showProUpgradeSheet = false
 
     var body: some View {
         NavigationStack {
             List {
+                Section("settings.section.pro") {
+                    if storeService.isProUnlocked {
+                        Label("pro.status.unlocked_badge", systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(.green)
+                    } else {
+                        Button {
+                            showProUpgradeSheet = true
+                        } label: {
+                            HStack {
+                                Label("settings.pro_upgrade", systemImage: "crown.fill")
+                                    .foregroundStyle(.orange)
+                                Spacer()
+                                if let product = storeService.proProduct {
+                                    Text(product.displayPrice)
+                                        .font(.caption.bold())
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+
+                    Button {
+                        Task {
+                            await storeService.restorePurchases()
+                        }
+                    } label: {
+                        Label("pro.button.restore", systemImage: "arrow.clockwise")
+                    }
+                    .disabled(storeService.isPurchasing)
+                }
+
                 Section("settings.section.sources") {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("settings.source.mlit_title")
@@ -57,8 +90,17 @@ struct SettingsSheetView: View {
                 }
 
                 Section("settings.section.app_info") {
+                    NavigationLink {
+                        FeedbackSheetView()
+                    } label: {
+                        Label("feedback.nav_title", systemImage: "bubble.left.and.exclamationmark.bubble.right.fill")
+                    }
+
                     LabeledContent("settings.version", value: appVersionText)
                 }
+            }
+            .sheet(isPresented: $showProUpgradeSheet) {
+                ProUpgradeSheetView()
             }
             .navigationTitle("settings.title")
             .navigationBarTitleDisplayMode(.inline)

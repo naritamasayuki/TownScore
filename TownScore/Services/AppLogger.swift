@@ -10,4 +10,5 @@ enum AppLogger {
     static let location = Logger(subsystem: subsystem, category: "location")
     static let ads = Logger(subsystem: subsystem, category: "ads")
     static let storage = Logger(subsystem: subsystem, category: "storage")
+    static let feedback = Logger(subsystem: subsystem, category: "feedback")
 }
