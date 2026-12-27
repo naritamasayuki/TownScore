@@ -12,17 +12,24 @@ struct ScoreResultModalView: View {
     @Environment(\.requestReview) private var requestReview
 
     @AppStorage("townscore_result_view_count") private var resultViewCount = 0
+    @State private var storeService = StoreService.shared
     @State private var isSaved = false
     @State private var renderedShareImage: Image?
     @State private var hasRequestedReviewThisAppear = false
+    @State private var isAIDiagnosisUnlocked = false
+    @State private var showAIDiagnosisRewardAlert = false
+    @State private var showProUpgradeSheet = false
+    @State private var rewardErrorMessage: String?
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
                     headerCard
+                    LookAroundCardView(coordinate: result.coordinate)
                     radarCard
                     categoryBreakdownCard
+                    aiDiagnosisCard
                     InspectionMemoSectionView(result: result)
                     AffiliateTipCardView(
                         hasHazardRisk: result.hazardSummary.hasFloodRisk
@@ -35,6 +42,15 @@ struct ScoreResultModalView: View {
                 }
                 .padding()
             }
+            .safeAreaInset(edge: .bottom) {
+                if !storeService.isProUnlocked {
+                    VStack(spacing: 0) {
+                        Spacer().frame(height: 16)
+                        AdBannerContainerView()
+                    }
+                    .background(Color(.systemGroupedBackground))
+                }
+            }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("result.nav_title")
             .navigationBarTitleDisplayMode(.inline)
@@ -44,6 +60,35 @@ struct ScoreResultModalView: View {
                         dismiss()
                     }
                 }
+            }
+            .sheet(isPresented: $showProUpgradeSheet) {
+                ProUpgradeSheetView()
+            }
+            .alert("result.ai_unlock_title", isPresented: $showAIDiagnosisRewardAlert) {
+                Button("reward.watch_ad") {
+                    Task {
+                        let unlocked = await AdMobService.shared.presentRewardedAd()
+                        if unlocked {
+                            isAIDiagnosisUnlocked = true
+                        } else {
+                            rewardErrorMessage = String(localized: "reward.ad_not_ready")
+                        }
+                    }
+                }
+                Button("pro.alert_upgrade_button") {
+                    showProUpgradeSheet = true
+                }
+                Button("common.cancel", role: .cancel) {}
+            } message: {
+                Text("result.ai_unlock_message")
+            }
+            .alert("common.error_title", isPresented: Binding(
+                get: { rewardErrorMessage != nil },
+                set: { if !$0 { rewardErrorMessage = nil } }
+            )) {
+                Button("common.ok", role: .cancel) { rewardErrorMessage = nil }
+            } message: {
+                Text(rewardErrorMessage ?? "")
             }
             .onAppear {
                 prepareShareImage()
@@ -74,6 +119,13 @@ struct ScoreResultModalView: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 4)
                     .background(Color.accentColor.opacity(0.15), in: Capsule())
+
+                Text(String(format: String(localized: "score.deviation_format"), result.estimatedDeviationValue))
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.orange)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(Color.orange.opacity(0.15), in: Capsule())
 
                 if let elevation = result.hazardSummary.elevationMeters {
                     Label(
@@ -195,6 +247,71 @@ struct ScoreResultModalView: View {
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
             .padding(.top, 4)
+    }
+
+    private var aiDiagnosisCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("result.ai_title", systemImage: "sparkles")
+                    .font(.headline)
+                    .foregroundStyle(.indigo)
+                Spacer()
+                if isAIDiagnosisUnlocked || storeService.isProUnlocked {
+                    Text("result.ai_unlocked_badge")
+                        .font(.caption2.bold())
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color.indigo.opacity(0.15), in: Capsule())
+                }
+            }
+
+            if isAIDiagnosisUnlocked || storeService.isProUnlocked {
+                Text(aiDiagnosisReportText)
+                    .font(.caption)
+                    .foregroundStyle(.primary)
+                    .lineSpacing(4)
+            } else {
+                Text("result.ai_locked_desc")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                Button {
+                    showAIDiagnosisRewardAlert = true
+                } label: {
+                    Label("result.ai_unlock_button", systemImage: "play.rectangle.fill")
+                        .font(.subheadline.bold())
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.indigo)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private var aiDiagnosisReportText: String {
+        let sorted = result.categoryDetails.sorted { $0.score > $1.score }
+        let top = sorted.first
+        let weakest = sorted.last
+        let strengthTitle = top?.category.localizedTitle ?? ""
+        let weakTitle = weakest?.category.localizedTitle ?? ""
+        let riskNote: String
+        if result.hazardSummary.hasFloodRisk || result.hazardSummary.hasLandslideRisk || result.hazardSummary.hasTsunamiRisk {
+            riskNote = String(localized: "result.ai_hazard_caution")
+        } else {
+            riskNote = String(localized: "result.ai_hazard_safe")
+        }
+        return String(
+            format: String(localized: "result.ai_report_format"),
+            result.displayAreaName,
+            result.estimatedDeviationValue,
+            strengthTitle,
+            weakTitle,
+            riskNote
+        )
     }
 
     @MainActor

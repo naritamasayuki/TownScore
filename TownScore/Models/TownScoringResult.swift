@@ -59,6 +59,12 @@ struct TownScoringResult: Identifiable, Hashable, Sendable {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
 
+    /// 総合スコアから算出する推定街偏差値（30〜75）
+    var estimatedDeviationValue: Int {
+        let raw = 50.0 + Double(totalScore - 65) * 0.65
+        return max(30, min(75, Int(raw.rounded())))
+    }
+
     func score(for category: ScoreCategory) -> Int {
         categoryDetails.first(where: { $0.category == category })?.score ?? 0
     }

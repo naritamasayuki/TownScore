@@ -11,7 +11,7 @@ struct AdFrequencyPolicy: Sendable {
     private(set) var scoreCountSinceLastAd: Int = 0
     private(set) var lastShownDate: Date?
 
-    init(minIntervalSeconds: TimeInterval = 180, showEveryNScores: Int = 3) {
+    init(minIntervalSeconds: TimeInterval = 90, showEveryNScores: Int = 2) {
         self.minIntervalSeconds = minIntervalSeconds
         self.showEveryNScores = max(1, showEveryNScores)
     }

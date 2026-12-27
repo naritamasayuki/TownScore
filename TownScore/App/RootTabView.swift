@@ -9,6 +9,11 @@ struct RootTabView: View {
                     Label("tab.home", systemImage: "map.fill")
                 }
 
+            ExploreTownsView()
+                .tabItem {
+                    Label("tab.explore", systemImage: "dice.fill")
+                }
+
             TownComparisonView()
                 .tabItem {
                     Label("tab.comparison", systemImage: "arrow.left.arrow.right")

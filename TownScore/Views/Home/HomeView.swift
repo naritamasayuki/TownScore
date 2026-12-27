@@ -142,6 +142,18 @@ struct HomeView: View {
                 }
                 .buttonStyle(.bordered)
                 .disabled(isScoring)
+
+                Button {
+                    triggerRandomGachaScore()
+                } label: {
+                    Label("home.gacha_button", systemImage: "dice.fill")
+                        .font(.subheadline.bold())
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.bordered)
+                .tint(.indigo)
+                .disabled(isScoring)
             }
 
             Picker("home.hazard_picker", selection: $selectedHazard) {
@@ -172,9 +184,22 @@ struct HomeView: View {
             selectedHazard: selectedHazard,
             areaTitle: targetAreaName,
             evacuationSites: evacuationSites,
-            showEvacuationSites: showEvacuationSites
+            showEvacuationSites: showEvacuationSites,
+            onTapCoordinate: { coordinate in
+                guard !isScoring else { return }
+                triggerCoordinateScore(coordinate: coordinate)
+            }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay(alignment: .top) {
+            Text("home.map_tap_hint")
+                .font(.caption2.bold())
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(.ultraThinMaterial, in: Capsule())
+                .padding(.top, 8)
+                .allowsHitTesting(false)
+        }
     }
 
     private var attributionBar: some View {
@@ -224,6 +249,19 @@ struct HomeView: View {
     private func triggerCurrentLocationScore() {
         executeWithQuotaCheck {
             await performCurrentLocationScore()
+        }
+    }
+
+    private func triggerRandomGachaScore() {
+        let picked = TownPresetCatalog.randomTown()
+        executeWithQuotaCheck {
+            await performPresetTownScore(picked)
+        }
+    }
+
+    private func triggerCoordinateScore(coordinate: CLLocationCoordinate2D) {
+        executeWithQuotaCheck {
+            await performCoordinateScore(coordinate: coordinate)
         }
     }
 
@@ -285,6 +323,45 @@ struct HomeView: View {
             AppLogger.location.error("現在地採点エラー: \(error.localizedDescription, privacy: .public)")
             errorMessage = error.localizedDescription
         }
+    }
+
+    private func performCoordinateScore(coordinate: CLLocationCoordinate2D) async {
+        isScoring = true
+        defer { isScoring = false }
+
+        targetCoordinate = coordinate
+        let areaName = await locationService.abstractAreaName(for: coordinate)
+        targetAreaName = areaName
+
+        let result = await scoringEngine.scoreTown(
+            at: coordinate,
+            displayAreaName: areaName
+        )
+        if showEvacuationSites {
+            await refreshEvacuationSites()
+        }
+        AdMobService.shared.incrementDailyScoreCount()
+        AdMobService.shared.presentInterstitialIfEligible()
+        scoringResult = result
+    }
+
+    private func performPresetTownScore(_ town: PresetTown) async {
+        isScoring = true
+        defer { isScoring = false }
+
+        targetCoordinate = town.coordinate
+        targetAreaName = town.areaName
+
+        let result = await scoringEngine.scoreTown(
+            at: town.coordinate,
+            displayAreaName: town.areaName
+        )
+        if showEvacuationSites {
+            await refreshEvacuationSites()
+        }
+        AdMobService.shared.incrementDailyScoreCount()
+        AdMobService.shared.presentInterstitialIfEligible()
+        scoringResult = result
     }
 
     private func refreshEvacuationSites() async {

@@ -21,9 +21,10 @@ struct HazardMapView: UIViewRepresentable {
     let areaTitle: String
     var evacuationSites: [EvacuationSite] = []
     var showEvacuationSites: Bool = false
+    var onTapCoordinate: ((CLLocationCoordinate2D) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
-        Coordinator()
+        Coordinator(onTapCoordinate: onTapCoordinate)
     }
 
     func makeUIView(context: Context) -> MKMapView {
@@ -32,6 +33,13 @@ struct HazardMapView: UIViewRepresentable {
         mapView.showsUserLocation = true
         mapView.showsScale = true
         mapView.showsCompass = true
+
+        let tapRecognizer = UITapGestureRecognizer(
+            target: context.coordinator,
+            action: #selector(Coordinator.handleMapTap(_:))
+        )
+        tapRecognizer.cancelsTouchesInView = false
+        mapView.addGestureRecognizer(tapRecognizer)
 
         let region = MKCoordinateRegion(
             center: centerCoordinate,
@@ -43,6 +51,7 @@ struct HazardMapView: UIViewRepresentable {
     }
 
     func updateUIView(_ mapView: MKMapView, context: Context) {
+        context.coordinator.onTapCoordinate = onTapCoordinate
         let coordinateChanged = context.coordinator.lastCoordinate?.latitude != centerCoordinate.latitude
             || context.coordinator.lastCoordinate?.longitude != centerCoordinate.longitude
 
@@ -90,6 +99,19 @@ struct HazardMapView: UIViewRepresentable {
         var lastCoordinate: CLLocationCoordinate2D?
         var currentHazard: HazardType = .none
         var lastEvacuationSiteIDs: [UUID] = []
+        var onTapCoordinate: ((CLLocationCoordinate2D) -> Void)?
+
+        init(onTapCoordinate: ((CLLocationCoordinate2D) -> Void)?) {
+            self.onTapCoordinate = onTapCoordinate
+        }
+
+        @objc func handleMapTap(_ recognizer: UITapGestureRecognizer) {
+            guard recognizer.state == .ended,
+                  let mapView = recognizer.view as? MKMapView else { return }
+            let point = recognizer.location(in: mapView)
+            let coordinate = mapView.convert(point, toCoordinateFrom: mapView)
+            onTapCoordinate?(coordinate)
+        }
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
             if let tileOverlay = overlay as? MKTileOverlay {

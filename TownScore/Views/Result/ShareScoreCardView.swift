@@ -16,12 +16,21 @@ struct ShareScoreCardView: View {
                         .foregroundStyle(.white)
                 }
                 Spacer()
-                Text(result.rank.localizedBadgeText)
-                    .font(.headline.bold())
-                    .foregroundStyle(.indigo)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(.white, in: Capsule())
+                VStack(alignment: .trailing, spacing: 4) {
+                    Text(result.rank.localizedBadgeText)
+                        .font(.headline.bold())
+                        .foregroundStyle(.indigo)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 5)
+                        .background(.white, in: Capsule())
+
+                    Text(String(format: String(localized: "score.deviation_format"), result.estimatedDeviationValue))
+                        .font(.caption.bold())
+                        .foregroundStyle(.indigo)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 3)
+                        .background(.yellow, in: Capsule())
+                }
             }
 
             HStack(alignment: .firstTextBaseline, spacing: 4) {
